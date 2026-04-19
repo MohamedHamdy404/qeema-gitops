@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ticketing-service
+  namespace: argocd
+spec:
+  project: capella-project
+  source:
+    repoURL: https://git.qeema.io/devops/gitops.git
+    targetRevision: HEAD
+    path: clusters/prod/capella
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: capella-hr
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
