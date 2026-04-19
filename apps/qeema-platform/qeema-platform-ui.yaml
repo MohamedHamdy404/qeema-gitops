@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: qeema-platform-ui
+  namespace: argocd
+spec:
+  project: platform-project
+  source:
+    repoURL: https://git.qeema.io/devops/gitops.git
+    targetRevision: HEAD
+    path: clusters/prod/qeema-platform
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: qeema-platform
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

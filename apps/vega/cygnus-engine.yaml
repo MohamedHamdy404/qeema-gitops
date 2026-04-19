@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cygnus-engine
+  namespace: argocd
+spec:
+  project: vega-project
+  source:
+    repoURL: https://git.qeema.io/devops/gitops.git
+    targetRevision: HEAD
+    path: clusters/prod/vega
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: vega-production
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

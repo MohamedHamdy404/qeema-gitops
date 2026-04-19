@@ -1,0 +1,16 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: app-vega
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://git.qeema.io/devops/gitops.git
+    targetRevision: HEAD
+    path: apps/vega
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
